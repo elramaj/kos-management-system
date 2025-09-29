@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Kos Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h3>Kos Management</h3>
+            <ul>
+                <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-page="rooms">Kelola Kamar</a></li>
+                <li><a href="#" class="nav-link" data-page="tenants">Data Penghuni</a></li>
+                <li><a href="#" class="nav-link" data-page="payments">Pembayaran</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    Selamat datang, <span id="currentUser">Admin</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div id="dashboardPage" class="page-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Kamar</h3>
+                        <p id="totalRooms">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Kamar Terisi</h3>
+                        <p id="occupiedRooms">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Kamar Kosong</h3>
+                        <p id="availableRooms">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pendapatan Bulan Ini</h3>
+                        <p id="monthlyIncome">Rp 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rooms Management Content -->
+            <div id="roomsPage" class="page-content">
+                <div class="page-header">
+                    <h2>Kelola Kamar</h2>
+                    <button class="btn-primary" id="addRoomBtn">Tambah Kamar</button>
+                </div>
+                <div id="roomsList" class="rooms-grid">
+                    <!-- Daftar kamar akan di-load via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Tenants Management Content -->
+            <div id="tenantsPage" class="page-content">
+                <div class="page-header">
+                    <h2>Data Penghuni</h2>
+                    <button class="btn-primary" id="addTenantBtn">Tambah Penghuni</button>
+                </div>
+                <div id="tenantsList" class="table-container">
+                    <!-- Daftar penghuni akan di-load via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Payments Management Content -->
+            <div id="paymentsPage" class="page-content">
+                <div class="page-header">
+                    <h2>Manajemen Pembayaran</h2>
+                    <button class="btn-primary" id="addPaymentBtn">Tambah Pembayaran</button>
+                </div>
+                <div id="paymentsList" class="table-container">
+                    <!-- Daftar pembayaran akan di-load via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Add Room Modal -->
+            <div id="roomModal" class="modal">
+                <div class="modal-content">
+                    <h3>Tambah Kamar Baru</h3>
+                    <form id="roomForm">
+                        <div class="form-group">
+                            <label for="roomNumber">Nomor Kamar:</label>
+                            <input type="text" id="roomNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="roomPrice">Harga per Bulan:</label>
+                            <input type="number" id="roomPrice" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="roomFacilities">Fasilitas:</label>
+                            <textarea id="roomFacilities" placeholder="AC, Kamar Mandi Dalam, WiFi, dll."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="cancelRoomBtn" class="btn-secondary">Batal</button>
+                            <button type="submit" class="btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Modal untuk Tenant -->
+            <div id="tenantModal" class="modal">
+                <div class="modal-content">
+                    <h3 id="tenantModalTitle">Tambah Penghuni Baru</h3>
+                    <form id="tenantForm">
+                        <div class="form-group">
+                            <label for="tenantName">Nama Lengkap:</label>
+                            <input type="text" id="tenantName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tenantPhone">No. HP:</label>
+                            <input type="text" id="tenantPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tenantRoom">Kamar:</label>
+                            <select id="tenantRoom" required>
+                                <option value="">Pilih Kamar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contractStart">Tanggal Mulai Kontrak:</label>
+                            <input type="date" id="contractStart" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contractEnd">Tanggal Berakhir Kontrak:</label>
+                            <input type="date" id="contractEnd" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="cancelTenantBtn" class="btn-secondary">Batal</button>
+                            <button type="submit" class="btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Modal untuk Payment -->
+            <div id="paymentModal" class="modal">
+                <div class="modal-content">
+                    <h3 id="paymentModalTitle">Tambah Pembayaran</h3>
+                    <form id="paymentForm">
+                        <div class="form-group">
+                            <label for="paymentTenant">Penghuni:</label>
+                            <select id="paymentTenant" required>
+                                <option value="">Pilih Penghuni</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentAmount">Jumlah Pembayaran:</label>
+                            <input type="number" id="paymentAmount" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentMonth">Bulan:</label>
+                            <input type="month" id="paymentMonth" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentStatus">Status:</label>
+                            <select id="paymentStatus" required>
+                                <option value="pending">Pending</option>
+                                <option value="lunas">Lunas</option>
+                                <option value="telat">Telat</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="cancelPaymentBtn" class="btn-secondary">Batal</button>
+                            <button type="submit" class="btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
